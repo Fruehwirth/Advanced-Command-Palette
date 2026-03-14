@@ -1,0 +1,17 @@
+{
+  "name": "advanced-command-palette",
+  "version": "1.0.0",
+  "description": "Advanced Command Palette for Obsidian",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "builtin-modules": "3.3.0",
+    "esbuild": "0.17.3",
+    "obsidian": "latest",
+    "typescript": "4.7.4"
+  }
+}

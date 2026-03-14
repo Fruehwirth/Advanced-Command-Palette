@@ -1,0 +1,10 @@
+{
+  "id": "advanced-command-palette",
+  "name": "Advanced Command Palette",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "A powerful command palette with file search, content search, and command aliases.",
+  "author": "Michael Fruehwirth",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}

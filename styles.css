@@ -1,0 +1,539 @@
+/* ── Advanced Command Palette ─────────────────────────────────────────────── */
+
+/* Modal shell */
+.acp-modal {
+  width: 740px !important;
+  max-width: 92vw !important;
+  padding: 0 !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+.acp-modal .modal-content {
+  padding: 0 !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 60vh;
+}
+
+/* Hide the X close button (desktop only) */
+body:not(.is-mobile) .acp-modal .modal-close-button {
+  display: none !important;
+}
+
+/* ── Search bar ──────────────────────────────────────────────────────────── */
+
+.acp-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 14px;
+  padding: 6px 14px;
+  background: var(--background-secondary);
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.acp-search-icon {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.acp-search-input {
+  flex: 1;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  font-size: 15px;
+  color: var(--text-normal);
+  padding: 0 !important;
+  margin: 0 !important;
+  font-family: var(--font-interface);
+  border-radius: 0 !important;
+}
+
+.acp-search-input::placeholder {
+  color: var(--text-faint);
+}
+
+/* ── Section label ───────────────────────────────────────────────────────── */
+
+.acp-section-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 10px 18px 4px;
+  user-select: none;
+}
+
+/* ── Recent files grid ───────────────────────────────────────────────────── */
+
+.acp-recent-section {
+  border-bottom: 1px solid var(--background-modifier-border);
+  flex-shrink: 0;
+  padding-bottom: 12px;
+}
+
+.acp-recent-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 18px 0;
+  scrollbar-width: none;
+}
+
+.acp-recent-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.acp-recent-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 14px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  cursor: pointer;
+  min-width: 90px;
+  max-width: 120px;
+  flex-shrink: 0;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.acp-recent-card:hover,
+.acp-recent-card-active {
+  background: var(--background-modifier-hover);
+  border-color: var(--interactive-accent);
+}
+
+.acp-recent-card-icon {
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+}
+
+.acp-recent-card-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-normal);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.acp-recent-card-path {
+  font-size: 10px;
+  color: var(--text-faint);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* ── Results container ───────────────────────────────────────────────────── */
+
+.acp-results-container {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 6px 0 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--background-modifier-border) transparent;
+}
+
+.acp-results-container::-webkit-scrollbar {
+  width: 5px;
+}
+.acp-results-container::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border);
+  border-radius: 3px;
+}
+
+.acp-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Result item ─────────────────────────────────────────────────────────── */
+
+.acp-result-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  cursor: pointer;
+  border-radius: 5px;
+  margin: 0 8px;
+  transition: background 0.08s ease;
+  min-height: 38px;
+}
+
+.acp-result-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.acp-no-hover .acp-result-item:hover {
+  background: transparent;
+}
+
+.acp-result-item.acp-selected {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.acp-result-item.acp-selected .acp-item-icon,
+.acp-result-item.acp-selected .acp-item-meta,
+.acp-result-item.acp-selected .acp-item-hotkey,
+.acp-result-item.acp-selected .acp-hotkey-badge {
+  color: var(--text-on-accent);
+  opacity: 0.8;
+}
+
+.acp-item-icon {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 18px;
+}
+
+.acp-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.acp-item-name {
+  font-size: 14px;
+  color: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.acp-item-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.acp-item-hotkey {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+  font-family: var(--font-monospace);
+  white-space: nowrap;
+}
+
+/* Hotkey badge with remove button */
+.acp-hotkey-badge {
+  position: relative;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+  font-family: var(--font-monospace);
+  white-space: nowrap;
+}
+
+.acp-hotkey-remove {
+  display: none;
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-radius: 50%;
+  background: var(--background-secondary);
+}
+
+.acp-hotkey-remove:hover {
+  color: var(--text-error);
+}
+
+.acp-hotkey-badge:hover .acp-hotkey-remove {
+  display: flex;
+}
+
+/* Right side container (hotkey + bind button) */
+.acp-item-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Bind hotkey button — hidden by default, shown on hover */
+.acp-bind-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.1s ease, color 0.1s ease;
+}
+
+.acp-bind-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.acp-result-item:hover .acp-bind-btn,
+.acp-result-item.acp-selected .acp-bind-btn {
+  display: flex;
+}
+
+.acp-result-item.acp-selected .acp-bind-btn {
+  color: var(--text-on-accent);
+  opacity: 0.8;
+}
+
+.acp-result-item.acp-selected .acp-bind-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-on-accent);
+  opacity: 1;
+}
+
+/* Hotkey capture box (inline, Obsidian-style) */
+.acp-hotkey-capture {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--background-primary);
+  border: 2px solid var(--interactive-accent);
+  border-radius: 5px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  outline: none;
+  cursor: text;
+  min-width: 100px;
+  text-align: center;
+}
+
+.acp-hotkey-capture.acp-hotkey-conflict {
+  border-color: var(--text-error);
+  color: var(--text-error);
+  text-align: left;
+}
+
+.acp-conflict-msg {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Command icon: terminal → eye swap on hover */
+.acp-cmd-icon {
+  position: relative;
+}
+
+.acp-icon-default,
+.acp-icon-hover {
+  display: flex;
+  align-items: center;
+}
+
+.acp-icon-hover {
+  display: none;
+  cursor: pointer;
+  padding: 4px;
+  margin: -4px;
+  border-radius: 4px;
+}
+
+.acp-result-item:hover .acp-cmd-icon .acp-icon-default {
+  display: none;
+}
+
+.acp-result-item:hover .acp-cmd-icon .acp-icon-hover {
+  display: flex;
+}
+
+/* Just-hidden state (greyed out, eye-off icon) */
+.acp-just-hidden {
+  opacity: 0.4;
+}
+
+.acp-just-hidden:hover {
+  opacity: 0.6;
+}
+
+.acp-just-hidden .acp-icon-hover {
+  display: none !important;
+}
+
+.acp-just-hidden .acp-icon-default {
+  display: flex !important;
+  padding: 4px;
+  margin: -4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Hidden entries label */
+.acp-hidden-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 18px;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.acp-hidden-label:hover {
+  color: var(--text-normal);
+}
+
+.acp-hidden-label-icon {
+  display: flex;
+  align-items: center;
+  width: 14px;
+}
+
+.acp-hidden-label-active {
+  color: var(--text-normal);
+}
+
+/* Hidden command items */
+.acp-hidden-item .acp-item-icon {
+  padding: 4px;
+  margin: -4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.acp-hidden-item {
+  opacity: 0.5;
+}
+
+.acp-hidden-item:hover {
+  opacity: 0.8;
+}
+
+/* Create new file */
+.acp-create-item .acp-item-icon {
+  color: var(--color-accent);
+}
+.acp-create-item .acp-item-name {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+.acp-create-item.acp-selected .acp-item-icon,
+.acp-create-item.acp-selected .acp-item-name {
+  color: var(--text-on-accent);
+  opacity: 1;
+}
+
+/* ── Settings page ───────────────────────────────────────────────────────── */
+
+.acp-settings-cmd-list {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  margin-bottom: 12px;
+  background: var(--background-secondary);
+}
+
+.acp-settings-cmd-row {
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--text-normal);
+  transition: background 0.08s ease;
+}
+
+.acp-settings-cmd-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.acp-settings-cmd-row.acp-settings-cmd-selected {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+/* ── Mobile layout ──────────────────────────────────────────────────────── */
+
+.is-mobile .acp-modal {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+}
+
+.is-mobile .acp-modal .modal-content {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.is-mobile .acp-search-wrap {
+  margin: 8px 10px;
+  padding: 8px 14px;
+}
+
+.is-mobile .acp-search-input {
+  font-size: 16px; /* prevents iOS zoom on focus */
+}
+
+.is-mobile .acp-recent-grid {
+  overflow-x: scroll;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+.is-mobile .acp-recent-card {
+  min-width: 80px;
+  max-width: 100px;
+  padding: 8px 10px;
+}
+
+.is-mobile .acp-result-item {
+  padding: 10px 14px;
+  margin: 0 4px;
+  min-height: 44px; /* touch-friendly tap target */
+}
+
+.is-mobile .acp-item-right {
+  display: none !important;
+}
